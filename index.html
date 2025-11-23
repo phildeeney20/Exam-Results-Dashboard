@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Exam Results Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="modal-div" id="resultsModal">
+      <div class="modal-content-div">
+        <p id="modalMessage">Information message here.</p>
+        <button class="modal-close-button" onclick="closeModal()">
+          Got it!
+        </button>
+      </div>
+    </div>
+
+    <div class="dashboard-main-wrapper">
+      <div class="header-section-div">
+        <h1>🎓 Student Performance Tracker</h1>
+        <p style="margin: 5px 0 0 0">Viewing Semester 2, 2025</p>
+      </div>
+
+      <div class="nav-div">
+        <div
+          class="nav-link-div"
+          onclick="showModal('Viewing main dashboard overview.')"
+        >
+          <a href="#">Home</a>
+        </div>
+        <div
+          class="nav-link-div"
+          onclick="showModal('Viewing detailed report charts.')"
+        >
+          <a href="#">Reports</a>
+        </div>
+        <div
+          class="nav-link-div"
+          onclick="showModal('Viewing student directory.')"
+        >
+          <a href="#">Students</a>
+        </div>
+        <div
+          class="nav-link-div"
+          onclick="showModal('Settings page is not available.')"
+        >
+          <a href="#">Settings</a>
+        </div>
+      </div>
+
+      <div class="content-area-div">
+        <div class="section-title">
+          <h2>Summary Statistics</h2>
+        </div>
+
+        <div class="summary-cards-grid-div">
+          <div class="summary-card-div card-average">
+            <h3>Class Average Score</h3>
+            <div class="metric-value-div">78%</div>
+          </div>
+
+          <div class="summary-card-div card-high">
+            <h3>Highest Score Achieved</h3>
+            <div class="metric-value-div">96%</div>
+          </div>
+
+          <div class="summary-card-div card-fail">
+            <h3>Failed Exams (Count)</h3>
+            <div class="metric-value-div">4</div>
+          </div>
+
+          <div class="summary-card-div card-students">
+            <h3>Total Students</h3>
+            <div class="metric-value-div">125</div>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <h2>Recent Exam Scores</h2>
+        </div>
+
+        <div class="results-table-div">
+          <div class="table-header-row-div">
+            <div class="table-cell-div">Student ID</div>
+            <div class="table-cell-div">Subject</div>
+            <div class="table-cell-div">Score (%)</div>
+            <div class="table-cell-div">Grade</div>
+            <div class="table-cell-div">Exam Date</div>
+          </div>
+
+          <div
+            class="table-data-row-div"
+            onclick="showModal('Details for Student 1001: Math Exam.')"
+            style="cursor: pointer"
+          >
+            <div class="table-cell-div" data-label="ID">1001</div>
+            <div class="table-cell-div" data-label="Subject">Mathematics</div>
+            <div class="table-cell-div" data-label="Score">92</div>
+            <div class="table-cell-div" data-label="Grade">
+              <div class="grade-tag-div grade-A">A</div>
+            </div>
+            <div class="table-cell-div" data-label="Date">Oct 20, 2025</div>
+          </div>
+
+          <div
+            class="table-data-row-div"
+            onclick="showModal('Details for Student 1005: History Exam.')"
+            style="cursor: pointer"
+          >
+            <div class="table-cell-div" data-label="ID">1005</div>
+            <div class="table-cell-div" data-label="Subject">History</div>
+            <div class="table-cell-div" data-label="Score">75</div>
+            <div class="table-cell-div" data-label="Grade">
+              <div class="grade-tag-div grade-B">B</div>
+            </div>
+            <div class="table-cell-div" data-label="Date">Oct 18, 2025</div>
+          </div>
+
+          <div
+            class="table-data-row-div"
+            onclick="showModal('Details for Student 1012: Science Quiz.')"
+            style="cursor: pointer"
+          >
+            <div class="table-cell-div" data-label="ID">1012</div>
+            <div class="table-cell-div" data-label="Subject">Science</div>
+            <div class="table-cell-div" data-label="Score">62</div>
+            <div class="table-cell-div" data-label="Grade">
+              <div class="grade-tag-div grade-C">C</div>
+            </div>
+            <div class="table-cell-div" data-label="Date">Oct 15, 2025</div>
+          </div>
+
+          <div
+            class="table-data-row-div"
+            onclick="showModal('Details for Student 1008: English Paper.')"
+            style="cursor: pointer"
+          >
+            <div class="table-cell-div" data-label="ID">1008</div>
+            <div class="table-cell-div" data-label="Subject">English</div>
+            <div class="table-cell-div" data-label="Score">54</div>
+            <div class="table-cell-div" data-label="Grade">
+              <div class="grade-tag-div grade-D">D</div>
+            </div>
+            <div class="table-cell-div" data-label="Date">Oct 10, 2025</div>
+          </div>
+
+          <div
+            class="table-data-row-div"
+            onclick="showModal('Details for Student 1020: Geometry Test.')"
+            style="cursor: pointer"
+          >
+            <div class="table-cell-div" data-label="ID">1020</div>
+            <div class="table-cell-div" data-label="Subject">Geometry</div>
+            <div class="table-cell-div" data-label="Score">88</div>
+            <div class="table-cell-div" data-label="Grade">
+              <div class="grade-tag-div grade-A">A</div>
+            </div>
+            <div class="table-cell-div" data-label="Date">Oct 05, 2025</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-div">
+        <p>GradeBook System &copy; 2025. Data refreshed hourly.</p>
+      </div>
+    </div>
+  </body>
+</html>
